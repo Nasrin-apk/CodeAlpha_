@@ -1,0 +1,78 @@
+import datetime
+import random
+
+print("Bot: Hello! I am your Smart AI Chatbot")
+print("Bot: Type 'help' for commands")
+
+quotes = [
+    "Success comes from hard work.",
+    "Never stop learning.",
+    "Believe in yourself.",
+    "Practice makes perfect."
+]
+
+jokes = [
+    "Why do programmers hate nature? Too many bugs.",
+    "Why did Python go to school? To improve its class.",
+    "Why was the computer cold? It forgot Windows."
+]
+
+while True:
+
+    user = input("\nYou: ").lower()
+
+    if user == "hello":
+        print("Bot: Hello! Nice to meet you")
+
+    elif user == "how are you":
+        print("Bot: I am fine. How about you?")
+
+    elif user == "time":
+        print("Bot: Current Time is", datetime.datetime.now().strftime("%H:%M:%S"))
+
+    elif user == "date":
+        print("Bot: Today's Date is", datetime.date.today())
+
+    elif user == "quote":
+        print("Bot:", random.choice(quotes))
+
+    elif user == "joke":
+        print("Bot:", random.choice(jokes))
+
+    elif user == "game":
+        print("Bot: Starting Number Guessing Game...")
+        number = random.randint(1, 10)
+        attempts = 3
+
+        print("Bot: Guess a number between 1 to 10")
+
+        while attempts > 0:
+
+            guess = int(input("You: "))
+
+            if guess == number:
+                print("Bot: Correct! You Won ")
+                break
+
+            elif guess > number:
+                print("Bot: Too High")
+            else:
+                print("Bot: Too Low")
+
+            attempts -= 1
+            print("Bot: Attempts left:", attempts)
+
+        if attempts == 0:
+            print("Bot: Game Over")
+            print("Bot: Correct number was", number)
+
+    elif user == "help":
+        print("Bot: Commands available:")
+        print("Bot: hello, how are you, time, date, quote, joke, game, bye")
+
+    elif user == "bye":
+        print("Bot: Goodbye! Have a nice day ")
+        break
+
+    else:
+        print("Bot: Sorry, I didn't understand that command")
